@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kanchipuram Heritage — A Royal Rajasthani Welcome</title>
+  <meta name="description" content="A premium 3D cartoon Rajasthani welcome opening animation for the Kanchipuram Saree heritage website." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="circular-gallery.css" />
+</head>
+<body>
+  <!-- =========================================================
+       OPENING LOADING SCREEN: 3D CARTOON RAJASTHANI WELCOME
+       (Both characters ALWAYS stand OUTSIDE & IN FRONT of the door)
+       ========================================================= -->
+  <div id="welcome-loader" class="welcome-loader" role="dialog" aria-label="Royal welcome loading screen">
+    <!-- Very light lemon-yellow palace backdrop & warm sunlight -->
+    <div class="palace-backdrop" aria-hidden="true"></div>
+    <div class="warm-sunbeams" aria-hidden="true"></div>
+    <canvas id="dust-canvas" class="dust-canvas" aria-hidden="true"></canvas>
+
+    <!-- Minimal top heritage wordmark -->
+    <header class="loader-header">
+      <p class="loader-eyebrow">PADHARO MHARE DESH</p>
+    </header>
+
+    <!-- Main 3D entrance stage -->
+    <main class="entrance-stage" aria-live="polite">
+      <!-- Palace floor grounding strip -->
+      <div class="courtyard-floor" aria-hidden="true"></div>
+
+      <!-- LAYER 1 (BEHIND DOOR): Grand Carved Rajasthani Haveli Double Doorway -->
+      <div class="doorway-scene" id="doorway-scene" aria-hidden="true">
+        <div class="doorway-frame-outer">
+          <!-- Warm golden sanctuary glow visible inside once doors open -->
+          <div class="door-interior-glow">
+            <div class="interior-arch-light"></div>
+            <div class="interior-silk-hint">
+              <span class="interior-crest">✦</span>
+              <span class="interior-word">Kanchipuram</span>
+            </div>
+          </div>
+
+          <div class="frame-shadow-base"></div>
+          <div class="door-arch-shadow"></div>
+
+          <!-- Inner 3D Swing Panels -->
+          <div class="doors-container">
+            <!-- Left carved teak door panel -->
+            <div class="door-panel door-left" id="door-left">
+              <div class="door-face door-front">
+                <img src="assets/door-left.jpg" alt="" draggable="false" />
+                <div class="door-glint"></div>
+                <div class="door-occlusion"></div>
+              </div>
+              <div class="door-thickness door-edge-right"></div>
+              <div class="door-face door-back"></div>
+            </div>
+
+            <!-- Right carved teak door panel -->
+            <div class="door-panel door-right" id="door-right">
+              <div class="door-face door-front">
+                <img src="assets/door-right.jpg" alt="" draggable="false" />
+                <div class="door-glint"></div>
+                <div class="door-occlusion"></div>
+              </div>
+              <div class="door-thickness door-edge-left"></div>
+              <div class="door-face door-back"></div>
+            </div>
+
+            <!-- Golden seam spill right as both panels unlatch -->
+            <div class="center-light-spill" id="center-light-spill"></div>
+          </div>
+
+          <!-- Outer carved wood frame borders (remain fixed while panels swing) -->
+          <div class="frame-border frame-top"></div>
+          <div class="frame-border frame-left"></div>
+          <div class="frame-border frame-right"></div>
+          <div class="frame-threshold"></div>
+        </div>
+      </div>
+
+      <!-- LAYER 2 (OUTSIDE & IN FRONT OF DOOR): 3D Cartoon Rajasthani Couple -->
+      <div class="characters-layer" id="characters-layer">
+        <!-- LEFT CHARACTER: 3D Cartoon Rajasthani Man -->
+        <div class="character-slot character-left" id="man-slot">
+          <div class="character-shadow" aria-hidden="true"></div>
+          <div class="character-body-motion">
+            <img
+              src="assets/man-cartoon.png"
+              alt="3D cartoon Rajasthani man in colorful safa, angrakha, dhoti and mojari greeting in Namaste outside the doorway"
+              class="character-img character-man"
+              draggable="false"
+            />
+            <div class="character-sheen" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <!-- RIGHT CHARACTER: 3D Cartoon Rajasthani Woman -->
+        <div class="character-slot character-right" id="woman-slot">
+          <div class="character-shadow" aria-hidden="true"></div>
+          <div class="character-body-motion">
+            <img
+              src="assets/woman-cartoon.png"
+              alt="3D cartoon Rajasthani woman in vibrant ghagra choli, odhni and jewellery greeting in Namaste outside the doorway"
+              class="character-img character-woman"
+              draggable="false"
+            />
+            <div class="character-sheen" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Subtle bottom loading indicator -->
+    <footer class="loader-footer" id="loader-footer">
+      <div class="welcome-caption" id="welcome-caption">
+        <span class="caption-line" id="caption-line">Namaste &amp; Welcome</span>
+      </div>
+      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+      <div class="loader-meta">
+        <span class="loader-status" id="loader-status">Preparing the royal welcome</span>
+        <span class="loader-percent" id="loader-percent">0%</span>
+      </div>
+    </footer>
+
+    <!-- Subtle skip button -->
+    <button type="button" class="skip-btn" id="skip-btn" aria-label="Skip opening animation">
+      Enter Directly
+    </button>
+  </div>
+
+  <!-- =========================================================
+       SCENE 2: THE ROYAL SILK REVEAL (Real-time 3D WebGL Saree)
+       Immediately follows the Rajasthani couple welcome animation
+       ========================================================= -->
+  <div id="main-site" class="main-site" aria-hidden="true">
+    <nav class="site-nav">
+      <div class="brand">
+        <span class="brand-mark">KANCHIPURAM</span>
+        <span class="brand-sub">Heritage Silk House</span>
+      </div>
+      <div class="nav-actions">
+        <button type="button" class="replay-btn" id="replay-btn">
+          Replay Welcome
+        </button>
+      </div>
+    </nav>
+
+    <section class="silk-reveal-section" id="silk-reveal-section" aria-label="Red Kanchipuram Silk Saree Reveal">
+      <!-- Subtle warm studio halo behind the flowing crimson silk -->
+      <div class="silk-stage-glow" aria-hidden="true"></div>
+
+      <!-- Real-Time Three.js 3D Flowing Silk Cloth Canvas -->
+      <div id="silk-canvas-container" class="silk-canvas-container" aria-hidden="true"></div>
+
+      <!-- Refined Typography — secondary to the magnificent flowing saree -->
+      <header class="silk-copy-overlay">
+        <h1 class="silk-headline">An Elegance Woven Through Generations</h1>
+        <p class="silk-subtitle">Discover the timeless beauty of Kanchipuram silk.</p>
+      </header>
+
+      <!-- Minimal Cinematic Camera Shot Switcher -->
+      <div class="silk-controls" aria-label="Camera views">
+        <button type="button" class="shot-btn is-active" data-shot="auto">Auto Film</button>
+        <button type="button" class="shot-btn" data-shot="0">Wide</button>
+        <button type="button" class="shot-btn" data-shot="1">Zari Border</button>
+        <button type="button" class="shot-btn" data-shot="2">Golden Butta</button>
+      </div>
+
+      <!-- Subtle scroll prompt guiding visitor down to Scene 3 -->
+      <a href="#lifecycle-scroll-section" class="scroll-cue" aria-label="Scroll down to discover the silkworm story">
+        <span>Scroll to discover</span>
+        <span class="scroll-arrow">↓</span>
+      </a>
+    </section>
+
+    <!-- =========================================================
+         SCENE 3: IT ALL BEGINS WITH A LITTLE SILKWORM
+         Deep maroon / dark wine-red full-screen scroll-driven section
+         ========================================================= -->
+    <section class="lifecycle-scroll-section" id="lifecycle-scroll-section" aria-label="The silkworm life cycle">
+      <div class="lifecycle-sticky">
+        <!-- Thin delicate golden horizontal border at very top -->
+        <div class="maroon-gold-border" aria-hidden="true"></div>
+        <div class="maroon-ambient-glow" aria-hidden="true"></div>
+
+        <div class="lifecycle-grid">
+          <!-- LEFT SIDE — Stable headline, description & 3 story points -->
+          <div class="lifecycle-left">
+            <p class="lifecycle-kicker">CHAPTER I · THE ORIGIN OF SILK</p>
+            <h2 class="lifecycle-headline">It All Begins With<br />a Little Silkworm</h2>
+            <p class="lifecycle-desc">
+              Every beautiful silk thread begins with a tiny life. Before becoming the luxurious fabric we admire, the silkworm goes through an extraordinary journey of growth and transformation.
+            </p>
+
+            <ol class="story-points">
+              <li class="story-point is-active" data-min="0" data-max="0.39">
+                <span class="point-num">01</span>
+                <div class="point-body">
+                  <h3>Tiny Beginnings</h3>
+                  <p>Life starts from tiny silkworm eggs.</p>
+                </div>
+              </li>
+              <li class="story-point" data-min="0.4" data-max="0.59">
+                <span class="point-num">02</span>
+                <div class="point-body">
+                  <h3>Growing &amp; Feeding</h3>
+                  <p>The little caterpillar feeds on fresh mulberry leaves and grows.</p>
+                </div>
+              </li>
+              <li class="story-point" data-min="0.6" data-max="1">
+                <span class="point-num">03</span>
+                <div class="point-body">
+                  <h3>The Silk Secret</h3>
+                  <p>It spins a delicate silk thread around itself to form a cocoon.</p>
+                </div>
+              </li>
+            </ol>
+
+            <!-- Live Stage Readout -->
+            <div class="lc-stage-readout">
+              <div class="lc-stage-top">
+                <span id="lc-stage-num">STAGE 01 / 05</span>
+                <span id="lc-stage-title">The Tiny Eggs</span>
+              </div>
+              <div class="lc-progress-track">
+                <div class="lc-progress-fill" id="lc-progress-fill"></div>
+              </div>
+              <p class="lc-stage-note" id="lc-stage-note">Pearlescent silkworm eggs resting on a fresh mulberry leaf</p>
+            </div>
+
+            <!-- Triggers the magical cocoon split → flying silk moth transition -->
+            <button type="button" class="moth-guide-btn" id="moth-guide-btn">
+              <span>Follow the Silk Moth</span>
+              <span class="moth-btn-arrow">↓</span>
+            </button>
+          </div>
+
+          <!-- RIGHT SIDE — Real-Time 3D Mulberry Leaf & Animated Silkworm Life Cycle -->
+          <div class="lifecycle-right">
+            <div id="silkworm-canvas-container" class="silkworm-canvas-container" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PART 1 OVERLAY: MAGICAL COCOON → SILK MOTH FLYING GUIDE
+         ========================================================= -->
+    <div id="moth-transition-overlay" class="moth-transition-overlay" aria-hidden="true"></div>
+
+    <!-- =========================================================
+         PART 2: FROM COCOON TO KANCHIPURAM SILK
+         Warm ivory / pale yellow heritage silk-reeling section
+         LEFT: Working 3D silk-reeling machine
+         RIGHT: Heading + 2 lines + TWO arched visual windows
+         ========================================================= -->
+    <section class="reeling-section" id="reeling-section" aria-label="From Cocoon to Kanchipuram Silk">
+      <div class="reeling-top-border" aria-hidden="true"></div>
+
+      <header class="reeling-main-header">
+        <p class="reeling-kicker">CHAPTER II · HERITAGE CRAFTSMANSHIP</p>
+        <h2 class="reeling-main-title">From Cocoon to Kanchipuram Silk</h2>
+      </header>
+
+      <div class="reeling-layout">
+        <!-- LEFT SIDE: Live Working 3D Traditional Silk-Reeling Machine -->
+        <div class="reeling-machine-col">
+          <div id="reeling-canvas-container" class="reeling-canvas-container" aria-label="Working 3D traditional silk-reeling machine with copper boiling vessel, firewood hearth, steam, bobbing cocoons and rotating wooden reels"></div>
+          <div class="reeling-machine-actions">
+            <span class="reeling-hint">Drag to view every side</span>
+            <button type="button" class="replay-moth-btn" id="replay-moth-btn">Replay Moth Flight</button>
+          </div>
+        </div>
+
+        <!-- RIGHT SIDE: Heading + 2-Line Description + TWO Architectural Arched Windows -->
+        <div class="reeling-info-col">
+          <div class="reeling-text-block">
+            <h3 class="reeling-subhead">Reeling the Silk</h3>
+            <p class="reeling-desc">
+              The cocoons are softened in hot water until their delicate silk filaments can be carefully drawn out.<br />
+              These fine threads are then joined and wound onto rotating reels.
+            </p>
+          </div>
+
+          <div class="arch-windows-row">
+            <!-- FIRST ARCH WINDOW: Woman handling softened cocoons -->
+            <figure class="arch-window arch-window-1">
+              <div class="arch-frame">
+                <img
+                  src="assets/arch-artisan-woman.jpg"
+                  alt="Indian woman artisan in traditional cotton saree handling softened white silk cocoons near a steaming copper vessel"
+                  class="arch-img"
+                  loading="lazy"
+                />
+                <div class="arch-sheen" aria-hidden="true"></div>
+              </div>
+              <figcaption class="arch-caption">Tending the Cocoons</figcaption>
+            </figure>
+
+            <!-- SECOND ARCH WINDOW: Close-up of artisan hands drawing silk filaments -->
+            <figure class="arch-window arch-window-2">
+              <div class="arch-frame">
+                <img
+                  src="assets/arch-artisan-hands.jpg"
+                  alt="Close-up of Indian woman artisan's hands separating and pulling fine white silk threads from softened cocoons in warm water"
+                  class="arch-img"
+                  loading="lazy"
+                />
+                <div class="arch-sheen" aria-hidden="true"></div>
+              </div>
+              <figcaption class="arch-caption">Drawing the Filaments</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SCENE 5: DIPPED IN COLOUR — TRADITIONAL SILK DYEING
+         Exact Layout: Left 3D Copper Dyeing Vat | Right Info + 2 Arched Windows
+         ========================================================= -->
+    <section class="dyeing-section" id="dyeing-section" aria-label="Dipped in Colour — Dyeing Silk Threads">
+      <div class="reeling-top-border" aria-hidden="true"></div>
+
+      <div class="reeling-layout">
+        <!-- LEFT SIDE: Large 3D Hammered Copper Dyeing Vessel & Dipping White→Crimson Silk Threads -->
+        <div class="dyeing-vessel-col">
+          <div id="dyeing-canvas-container" class="reeling-canvas-container" aria-label="3D traditional hammered copper dyeing vessel with white silk threads dipping into rippling crimson-red dye and absorbing colour"></div>
+          <div class="reeling-machine-actions">
+            <span class="reeling-hint">Drag to view every side</span>
+          </div>
+        </div>
+
+        <!-- RIGHT SIDE: Headline + Description + TWO Side-by-Side Arched Windows -->
+        <div class="reeling-info-col">
+          <div class="reeling-text-block dyeing-text-block">
+            <p class="reeling-kicker">CHAPTER III · THE ART OF COLOUR</p>
+            <h2 class="reeling-subhead dyeing-headline">Dipped in Colour</h2>
+            <p class="reeling-desc">
+              White silk goes down into the hot dye. The colour slowly travels through every thread, and the silk comes up rich, deep and glowing.
+            </p>
+          </div>
+
+          <div class="arch-windows-row">
+            <!-- FIRST ARCH WINDOW: Artisan woman dyeing silk beside copper vessel -->
+            <figure class="arch-window arch-window-1">
+              <div class="arch-frame">
+                <img
+                  src="assets/arch-dyeing-woman.jpg"
+                  alt="Indian woman artisan dipping white silk yarn skeins into a steaming hammered copper dyeing vat filled with deep crimson-red dye"
+                  class="arch-img"
+                  loading="lazy"
+                />
+                <div class="arch-sheen" aria-hidden="true"></div>
+              </div>
+              <figcaption class="arch-caption">The Dyeing Vat</figcaption>
+            </figure>
+
+            <!-- SECOND ARCH WINDOW: Close-up of hands dipping silk into crimson dye -->
+            <figure class="arch-window arch-window-2">
+              <div class="arch-frame">
+                <img
+                  src="assets/arch-dyeing-hands.jpg"
+                  alt="Close-up of Indian woman artisan's hands dipping white silk threads into deep crimson-red dye inside a copper vessel showing colour absorption"
+                  class="arch-img"
+                  loading="lazy"
+                />
+                <div class="arch-sheen" aria-hidden="true"></div>
+              </div>
+              <figcaption class="arch-caption">Absorbing Crimson</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SCENE 6: HUNG OUT TO DRY — FALLING COLOURFUL SILK BUNDLES
+         Exact Layout: Left 3D Drying Rack | Right Info + 2 Arched Windows
+         ========================================================= -->
+    <section class="drying-section" id="drying-section" aria-label="Hung Out to Dry — Drying Dyed Silk Bundles">
+      <div class="reeling-top-border" aria-hidden="true"></div>
+
+      <div class="reeling-layout">
+        <!-- LEFT SIDE: 3D Traditional Wooden A-Frame Drying Rack + Falling Magenta, Gold & Purple Bundles -->
+        <div class="drying-rack-col">
+          <div id="drying-canvas-container" class="reeling-canvas-container" aria-label="3D traditional wooden drying rack with magenta, golden yellow and royal purple silk thread bundles falling from above and hanging naturally"></div>
+          <div class="reeling-machine-actions">
+            <span class="reeling-hint">Drag to view every side</span>
+            <button type="button" class="replay-moth-btn" id="replay-drop-btn">Replay Drop</button>
+          </div>
+        </div>
+
+        <!-- RIGHT SIDE: Headline + Description + TWO Side-by-Side Arched Windows -->
+        <div class="reeling-info-col">
+          <div class="reeling-text-block">
+            <p class="reeling-kicker">CHAPTER IV · SUN &amp; BREEZE</p>
+            <h2 class="reeling-subhead dyeing-headline">Hung Out to Dry</h2>
+            <p class="reeling-desc">
+              The dyed silk is hung side by side on a wooden rack. As it dries, the threads are gently handled by hand to keep them smooth and strong.
+            </p>
+          </div>
+
+          <div class="arch-windows-row">
+            <!-- FIRST ARCH WINDOW: Woman arranging magenta, yellow & purple silk bundles -->
+            <figure class="arch-window arch-window-1">
+              <div class="arch-frame">
+                <img
+                  src="assets/arch-drying-woman.jpg"
+                  alt="Indian woman artisan arranging vibrant magenta, golden-yellow and royal purple silk bundles on a wooden drying rack"
+                  class="arch-img"
+                  loading="lazy"
+                />
+                <div class="arch-sheen" aria-hidden="true"></div>
+              </div>
+              <figcaption class="arch-caption">Arranging the Skeins</figcaption>
+            </figure>
+
+            <!-- SECOND ARCH WINDOW: Close-up of hands smoothing colourful silk threads -->
+            <figure class="arch-window arch-window-2">
+              <div class="arch-frame">
+                <img
+                  src="assets/arch-drying-hands.jpg"
+                  alt="Close-up of Indian woman artisan's hands separating and smoothing magenta, golden-yellow and royal purple silk threads over a wooden rod"
+                  class="arch-img"
+                  loading="lazy"
+                />
+                <div class="arch-sheen" aria-hidden="true"></div>
+              </div>
+              <figcaption class="arch-caption">Smoothing by Hand</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SCENE 7: WOVEN INTO A SAREE — WORKING 3D WOODEN HANDLOOM
+         Exact Layout: Left 3D Handloom | Right Info + 2 Arched Windows
+         ========================================================= -->
+    <section class="weaving-section" id="weaving-section" aria-label="Woven Into a Saree — Traditional Wooden Handloom">
+      <div class="reeling-top-border" aria-hidden="true"></div>
+
+      <div class="reeling-layout">
+        <!-- LEFT SIDE: Large 3D Working Traditional Indian Wooden Handloom + Emerging Pink & Gold Saree -->
+        <div class="weaving-loom-col">
+          <div id="weaving-canvas-container" class="reeling-canvas-container" aria-label="Working 3D traditional wooden Indian handloom weaving a magenta-pink Kanchipuram silk saree with a broad golden zari border"></div>
+          <div class="reeling-machine-actions">
+            <span class="reeling-hint">Drag to view every side</span>
+          </div>
+        </div>
+
+        <!-- RIGHT SIDE: Headline + Description + TWO Side-by-Side Arched Windows -->
+        <div class="reeling-info-col">
+          <div class="reeling-text-block">
+            <p class="reeling-kicker">CHAPTER V · THE HANDLOOM</p>
+            <h2 class="reeling-subhead dyeing-headline">Woven Into a Saree</h2>
+            <p class="reeling-desc">
+              On the handloom, silk and gold zari meet line by line. Thread after thread, the pattern grows, until a Kanchipuram saree rolls off the loom.
+            </p>
+          </div>
+
+          <div class="arch-windows-row">
+            <!-- FIRST ARCH WINDOW: Artisan in Kanchipuram handloom workshop -->
+            <figure class="arch-window arch-window-1">
+              <div class="arch-frame">
+                <img
+                  src="assets/arch-weaving-woman.jpg"
+                  alt="Indian woman artisan standing beside the traditional wooden handloom in a sunlit Kanchipuram weaving workshop"
+                  class="arch-img"
+                  loading="lazy"
+                />
+                <div class="arch-sheen" aria-hidden="true"></div>
+              </div>
+              <figcaption class="arch-caption">At the Loom</figcaption>
+            </figure>
+
+            <!-- SECOND ARCH WINDOW: Close-up of wooden shuttle & golden zari temple border -->
+            <figure class="arch-window arch-window-2">
+              <div class="arch-frame">
+                <img
+                  src="assets/arch-weaving-hands.jpg"
+                  alt="Close-up of artisan's hands guiding a wooden shuttle across magenta-pink silk and golden zari warp threads on a traditional handloom"
+                  class="arch-img"
+                  loading="lazy"
+                />
+                <div class="arch-sheen" aria-hidden="true"></div>
+              </div>
+              <figcaption class="arch-caption">Silk Meets Zari</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SCENE 8: THE KANCHIPURAM COLLECTION
+         Deep maroon golden-floral textile backdrop + 8 arch cards
+         ========================================================= -->
+    <section class="collection-section" id="collection-section" aria-label="The Kanchipuram Collection">
+      <div class="collection-gold-border" aria-hidden="true"></div>
+      <div class="collection-floral-bg" aria-hidden="true"></div>
+
+      <header class="collection-header">
+        <p class="collection-kicker">ROYAL SILK BOUTIQUE</p>
+        <h2 class="collection-title">THE KANCHIPURAM COLLECTION</h2>
+        <p class="collection-subtitle">Eight expressions of timeless silk artistry.</p>
+      </header>
+
+      <!-- React Bits <CircularGallery /> WebGL2 Curved Wave Showcase -->
+      <div class="circular-gallery-shell">
+        <div id="circular-gallery-mount" class="circular-gallery-mount"></div>
+      </div>
+
+      <!-- Subtle Active Saree Action Bar -->
+      <div class="gallery-active-bar">
+        <button type="button" class="gallery-nav-btn" id="gallery-prev" aria-label="Previous saree">←</button>
+        <div class="gallery-active-meta">
+          <h3 id="gallery-active-name">Royal Indigo Blue</h3>
+          <p id="gallery-active-desc"></p>
+        </div>
+        <button type="button" class="kc-buy-btn gallery-buy-btn" id="gallery-buy-btn">BUY NOW</button>
+        <button type="button" class="gallery-nav-btn" id="gallery-next" aria-label="Next saree">→</button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SCENE 9: THE LEGACY OF KANCHIPURAM
+         Minimal luxury editorial storytelling section
+         ========================================================= -->
+    <section class="legacy-section" id="legacy-section" aria-label="The Legacy of Kanchipuram">
+      <div class="reeling-top-border" aria-hidden="true"></div>
+      <div class="legacy-silk-bg" aria-hidden="true"></div>
+
+      <!-- Delicate golden thread-like curves -->
+      <svg class="legacy-threads" viewBox="0 0 1440 720" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M-40,180 C320,80 620,310 1020,170 C1240,95 1380,145 1480,120" />
+        <path d="M-40,560 C280,460 660,660 1060,510 C1260,435 1390,480 1480,455" />
+      </svg>
+
+      <div class="legacy-inner">
+        <p class="legacy-kicker">TIMELESS HERITAGE</p>
+        <h2 class="legacy-title">The Legacy of Kanchipuram</h2>
+        <div class="legacy-rule" aria-hidden="true"></div>
+        <p class="legacy-story">
+          Born in the temple town of Kanchipuram, these magnificent silk sarees carry centuries of <span class="legacy-gold">tradition</span>, artistry and devotion in every thread. Woven with <span class="legacy-gold">pure silk</span> and intricate <span class="legacy-gold">golden zari</span>, each saree tells a story of skilled hands, timeless patterns and generations of craftsmanship. From the rich colours to the beautifully detailed borders, every creation reflects the cultural soul of South India. More than just a piece of clothing, a Kanchipuram saree is a treasured heirloom, a symbol of grace, celebration and <span class="legacy-gold">heritage</span> that continues to shine through generations.
+        </p>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SCENE 10: GRAND CINEMATIC FINALE — MAROON SAREE UNFOLD
+         Scroll-driven 3D accordion-fold unfolding from extreme left
+         Framed cleanly between top "KANCHIPURAM" & bottom "SILK SAREE"
+         ========================================================= -->
+    <section class="finale-section" id="finale-section" aria-label="Grand Kanchipuram Silk Saree Reveal">
+      <div class="finale-sticky">
+        <div class="reeling-top-border" aria-hidden="true"></div>
+
+        <!-- TOP HEADING -->
+        <h2 class="finale-word finale-word-top">KANCHIPURAM</h2>
+
+        <!-- CENTER: Real-Time 3D Unfolding Maroon & Gold Zari Silk Saree -->
+        <div id="finale-canvas-container" class="finale-canvas-container" aria-hidden="true"></div>
+
+        <!-- BOTTOM HEADING -->
+        <h2 class="finale-word finale-word-bottom">SILK SAREE</h2>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SCENE 11: FINAL CLOSING SCENE — HERITAGE FILM FINALE
+         Gradual lemon-yellow → deep wine-maroon shift + 3D swirl
+         → golden temple mandala → heirloom reveal → "THE LEGACY LIVES ON."
+         ========================================================= -->
+    <section class="closing-section" id="closing-section" aria-label="An Art Woven Through Generations — Closing Scene">
+      <div class="closing-bg-shift" aria-hidden="true"></div>
+      <div id="closing-canvas-container" class="closing-canvas-container" aria-hidden="true"></div>
+
+      <!-- Final Heirloom Heading & Closing Line -->
+      <div class="closing-center-copy">
+        <h2 class="closing-main-title">AN ART WOVEN<br />THROUGH GENERATIONS</h2>
+        <p class="closing-sub-line">Every thread carries a story. Every saree carries a legacy.</p>
+      </div>
+
+      <!-- Final Brand Signature -->
+      <footer class="closing-signature">
+        <p class="closing-brand">KANCHIPURAM SILK</p>
+        <p class="closing-tagline">Woven with tradition. Worn with pride.</p>
+      </footer>
+
+      <!-- Final Golden Moment Overlay -->
+      <div class="closing-final-overlay" aria-live="polite">
+        <p class="closing-final-words">THE LEGACY LIVES ON.</p>
+      </div>
+    </section>
+
+    <!-- Saree Detail Modal (triggered by BUY NOW on any card) -->
+    <div class="saree-modal" id="saree-modal" aria-hidden="true" role="dialog" aria-labelledby="modal-saree-name">
+      <div class="saree-modal-backdrop" id="saree-modal-backdrop"></div>
+      <div class="saree-modal-card">
+        <button type="button" class="saree-modal-close" id="saree-modal-close" aria-label="Close saree details">×</button>
+        <div class="modal-arch-col">
+          <div class="kc-arch-frame modal-arch-frame" id="modal-arch-frame">
+            <img id="modal-saree-img" src="" alt="" class="kc-arch-img" />
+          </div>
+        </div>
+        <div class="modal-info-col">
+          <p class="reeling-kicker">KANCHIPURAM HERITAGE</p>
+          <h3 id="modal-saree-name" class="modal-saree-name"></h3>
+          <p id="modal-saree-desc" class="modal-saree-desc"></p>
+          <dl class="modal-specs">
+            <div><dt>Motif</dt><dd id="modal-saree-motif"></dd></div>
+            <div><dt>Zari Work</dt><dd id="modal-saree-zari"></dd></div>
+            <div><dt>Length</dt><dd id="modal-saree-length"></dd></div>
+          </dl>
+          <button type="button" class="kc-buy-btn modal-buy-btn" id="modal-buy-btn">Reserve This Saree</button>
+          <p class="modal-status" id="modal-status"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script type="module" src="silk-scene.js"></script>
+  <script type="module" src="silkworm-scene.js"></script>
+  <script type="module" src="reeling-scene.js"></script>
+  <script type="module" src="dyeing-scene.js"></script>
+  <script type="module" src="drying-scene.js"></script>
+  <script type="module" src="weaving-scene.js"></script>
+  <script type="module" src="collection.js"></script>
+  <script type="module" src="lenis-init.js"></script>
+  <script type="module" src="finale-saree.js"></script>
+  <script type="module" src="closing-scene.js"></script>
+</body>
+</html>
