@@ -8,7 +8,7 @@
    - Floating golden bokeh dust motes + soft grounded shadows + warm rim light
    ===================================================================== */
 
-import * as THREE from './node_modules/three/build/three.module.js';
+import * as THREE from './vendor/three.module.js';
 
 const LOOP_SECONDS = 20.0;
 const STAGE_TARGETS = [0.06, 0.25, 0.46, 0.70, 0.90];

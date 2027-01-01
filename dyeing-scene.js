@@ -7,7 +7,7 @@
    - Smooth cinematic camera push + interactive drag-to-rotate
    ===================================================================== */
 
-import * as THREE from './node_modules/three/build/three.module.js';
+import * as THREE from './vendor/three.module.js';
 
 let renderer, scene, camera;
 let rodGroup, dyeSurface, dyeBaseZ;

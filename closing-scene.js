@@ -8,7 +8,7 @@
    6. Gentle dim → final golden hold: "THE LEGACY LIVES ON."
    ===================================================================== */
 
-import * as THREE from './node_modules/three/build/three.module.js';
+import * as THREE from './vendor/three.module.js';
 
 let renderer, scene, camera;
 let clothMesh, clothGeo, basePositions, spotLight, sweepLight;

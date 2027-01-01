@@ -3,7 +3,7 @@
    Powered by Three.js WebGL + Procedural Authentic Kanchipuram Textures
    ===================================================================== */
 
-import * as THREE from './node_modules/three/build/three.module.js';
+import * as THREE from './vendor/three.module.js';
 
 let renderer = null;
 let scene = null;

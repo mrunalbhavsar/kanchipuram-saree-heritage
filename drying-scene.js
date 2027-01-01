@@ -9,7 +9,7 @@
    - Interactive drag-to-rotate + Replay Drop button
    ===================================================================== */
 
-import * as THREE from './node_modules/three/build/three.module.js';
+import * as THREE from './vendor/three.module.js';
 
 const LOOP_SECONDS = 16.5;
 const ROD_Y = 1.65;

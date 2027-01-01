@@ -3,7 +3,7 @@
    Ultra-smooth inertial scrolling across all 8 Kanchipuram scenes
    ===================================================================== */
 
-import Lenis from './node_modules/lenis/dist/lenis.mjs';
+import Lenis from './vendor/lenis.mjs';
 
 const lenis = new Lenis({
   duration: 1.25,

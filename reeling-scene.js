@@ -4,7 +4,7 @@
    Powered by Three.js WebGL
    ===================================================================== */
 
-import * as THREE from './node_modules/three/build/three.module.js';
+import * as THREE from './vendor/three.module.js';
 
 /* =====================================================================
    PART 2 — WORKING 3D SILK-REELING MACHINE (LEFT COLUMN)

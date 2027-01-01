@@ -7,7 +7,7 @@
    - Layered IN FRONT OF upper maroon "KANCHIPURAM" & lower gold "SILK SAREE"
    ===================================================================== */
 
-import * as THREE from './node_modules/three/build/three.module.js';
+import * as THREE from './vendor/three.module.js';
 
 let renderer, scene, camera;
 let clothMesh, clothGeo, basePositions, sweepLight;
